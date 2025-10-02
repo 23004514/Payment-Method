@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conference Registration Form</title>
+<link rel="stylesheet" href="Size.css">
+
+</head>
+
+<body>
+
+  <form id="registrationForm" action="/submit" method="post" enctype="multipart/form-data" novalidate>
+    <fieldset>
+      <legend>Personal Info</legend>
+
+      <label for="full_name" title="Enter your full legal name">Full Name</label>
+      <input type="text" id="full_name" name="full_name" tabindex="1" />
+
+      <label for="email" title="Enter a valid email address">Email</label>
+      <input type="email" id="email" name="email" required tabindex="2" />
+
+      <label for="tel" title="Include country code, e.g. +27123456789">Phone Number</label>
+      <input
+        type="tel"
+        id="tel"
+        name="tel"
+        title="Enter your phone number here"
+        pattern="[0-9]{11,14}$"
+        placeholder="+27123456789"
+        required
+        tabindex="3"
+      />
+      <div id="telError" class="error-message">Please enter a valid phone number (e.g. +27123456789).</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Conference Details</legend>
+
+      <input type="radio" id="virtual" name="attendance_type" value="virtual" />
+      <label for="virtual">Virtual</label>
+
+      <input type="radio" id="in_person" name="attendance_type" value="in_person" />
+      <label for="in_person">In-person</label>
+
+      <div id="virtual_section" class="toggle-section">
+        <input type="radio" id="zoom" name="platform" value="zoom" />
+        <label for="zoom">Zoom</label>
+
+        <input type="radio" id="google_meet" name="platform" value="google_meet" />
+        <label for="google_meet">Google Meet</label>
+      </div>
+
+      <div id="in_person_section" class="toggle-section">
+        <select name="tshirt_size" aria-label="T-shirt size">
+          <option value="" disabled selected>--T-shirt size--</option>
+          <option value="s">S</option>
+          <option value="m">M</option>
+          <option value="l">L</option>
+          <option value="xl">XL</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment Section</legend>
+
+      <input type="radio" id="bank_transfer" name="bank_payment" value="bank_transfer" />
+      <label for="bank_transfer">Bank Transfer</label>
+
+      <input type="radio" id="card" name="bank_payment" value="card" />
+      <label for="card">Card</label>
+
+      <input type="radio" id="cash" name="bank_payment" value="cash" />
+      <label for="cash">Cash</label>
+
+      <div id="card_section" class="toggle-section">
+        <label for="card_number">Card Number</label>
+        <input type="number" id="card_number" name="card_number" />
+
+        <label for="expiry_date">Expiry Date</label>
+        <input type="month" id="expiry_date" name="expiry_date" />
+
+        <label for="cvv">CVV</label>
+        <input
+          type="number"
+          id="cvv"
+          name="card_cvv"
+          pattern="[0-9]{3}"
+          placeholder="123"
+        />
+        <div id="cvvError" class="error-message">Please enter a valid 3-digit CVV.</div>
+      </div>
+
+      <div id="bank_transfer_section" class="toggle-section">
+        <label for="receipt">Transaction Receipt</label>
+        <input type="file" id="receipt" name="transaction_receipt" />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Agreement Section</legend>
+
+      <input
+        type="checkbox"
+        id="terms"
+        name="agreed"
+        value="terms"
+        required
+      />
+      <label for="terms">I agree to the terms and conditions.</label>
+
+      <button type="submit">Send</button>
+    </fieldset>
+  </form>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmationModal">
+    <div id="confirmationContent" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+      <h2 id="confirmTitle">Thank you for registering!</h2>
+      <p id="confirmDesc">Your registration form has been submitted successfully.</p>
+      <button id="closeModalBtn" aria-label="Close confirmation dialog">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
